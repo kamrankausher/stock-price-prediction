@@ -1,7 +1,7 @@
 # 📈 AI Stock Price Prediction Dashboard  
 ### ML-Powered Financial Forecasting System
 
-A **production-ready Machine Learning web application** that predicts stock prices using historical data, visualizes trends, and provides **actionable market insights** through an interactive **premium dashboard UI**.
+A **production-ready Machine Learning web application** that predicts stock prices using historical data, visualizes trends, and provides **actionable market insights** through an interactive **dashboard UI**.
 
 This project demonstrates **real-world ML application** — combining **data engineering, feature modeling, prediction, and visualization** into a single deployable system.
 
@@ -159,37 +159,54 @@ The application will be available at:
 ```
 Local URL: http://localhost:8501
 
-☁️ Deployment
+## ☁️ Deployment
+
 🚀 Platform: Streamlit Cloud
-🚀 Deployment Steps
+
+## 🚀 Deployment Steps
 
 1️⃣ Push project to GitHub
+
 2️⃣ Connect repository on Streamlit Cloud
+
 3️⃣ Set app/app.py as entry file
+
 4️⃣ Ensure requirements.txt is correct
+
 5️⃣ Deploy
 
 ## 🎯 Use Cases
 
 ✔ Financial data analysis
+
 ✔ Stock trend prediction
+
 ✔ Machine Learning portfolio
+
 ✔ Interview-ready project
+
 ✔ Real-time dashboards
 
 ## 🔮 Future Enhancements
 
 • Candlestick chart (TradingView style)
+
 • Multi-stock comparison
+
 • LSTM / Deep Learning model
+
 • Real-time streaming data
+
 • Buy/Sell signal system
+
 • Portfolio analytics dashboard
 
 ## 👤 Author
 
 Kamran Kausher
+
 🎓 Final-year B.Tech Computer Science Student
+
 💡 Data Science | Machine Learning | AI Engineering
 
 ## 🌐 **Connect with me:**  
