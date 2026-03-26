@@ -9,7 +9,7 @@ This project demonstrates **real-world ML application** — combining **data eng
 
 ## 🚀 Live Application
 
-👉 **https://your-app-name.streamlit.app/**
+👉 https://stock-price-prediction-nlecr7lygk4heaviy6gywj.streamlit.app/
 
 ---
 
@@ -19,8 +19,7 @@ This project demonstrates **real-world ML application** — combining **data eng
   <img src="screenshots/dashboard.png" width="800"/>
   <br/><br/>
   <img src="screenshots/metrics.png" width="800"/>
-  <br/><br/>
-  <img src="screenshots/analysis.png" width="800"/>
+  
 </p>
 
 ---
@@ -170,7 +169,7 @@ Local URL: http://localhost:8501
 4️⃣ Ensure requirements.txt is correct
 5️⃣ Deploy
 
-🎯 Use Cases
+## 🎯 Use Cases
 
 ✔ Financial data analysis
 ✔ Stock trend prediction
@@ -178,7 +177,7 @@ Local URL: http://localhost:8501
 ✔ Interview-ready project
 ✔ Real-time dashboards
 
-🔮 Future Enhancements
+## 🔮 Future Enhancements
 
 • Candlestick chart (TradingView style)
 • Multi-stock comparison
@@ -187,7 +186,7 @@ Local URL: http://localhost:8501
 • Buy/Sell signal system
 • Portfolio analytics dashboard
 
-👤 Author
+## 👤 Author
 
 Kamran Kausher
 🎓 Final-year B.Tech Computer Science Student
