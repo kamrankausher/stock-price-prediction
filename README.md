@@ -157,7 +157,7 @@ python main.py
 streamlit run app/app.py
 
 The application will be available at:
-
+```
 Local URL: http://localhost:8501
 
 ☁️ Deployment
@@ -192,3 +192,14 @@ Local URL: http://localhost:8501
 Kamran Kausher
 🎓 Final-year B.Tech Computer Science Student
 💡 Data Science | Machine Learning | AI Engineering
+
+## 🌐 **Connect with me:**  
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=plastic&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kamran-kausher-7585b0370)  
+[![GitHub](https://img.shields.io/badge/GitHub-%23121011.svg?style=plastic&logo=github&logoColor=white)](https://github.com/kamrankausher)  
+[![Email](https://img.shields.io/badge/Email-D14836?style=plastic&logo=gmail&logoColor=white)](mailto:kamrankausher@gmail.com)
+
+
+---
+
+
+⭐ This project focuses on practical AI engineering, explainability, clean architecture, and real-world business usability — not just model accuracy.
