@@ -154,9 +154,9 @@ pip install -r requirements.txt
 python main.py
 
 streamlit run app/app.py
-
-The application will be available at:
 ```
+**The application will be available at:**
+
 Local URL: http://localhost:8501
 
 ## ☁️ Deployment
