@@ -42,7 +42,7 @@ This project demonstrates **real-world ML application** — combining **data eng
 🔹 End-to-end **Machine Learning pipeline**  
 🔹 Real-time data integration (yfinance API)  
 🔹 Feature engineering using technical indicators  
-🔹 Premium UI (dark theme + neon gradient + glassmorphism)  
+🔹 Streamlit UI (dark theme + neon gradient + glassmorphism)  
 🔹 Interactive dashboard with insights  
 🔹 Clean modular architecture  
 🔹 Fully deployable (Streamlit Cloud)  
