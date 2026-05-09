@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Intelligence Pro</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Plotly for charting -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>⚙️ Control Center</h2>
+            </div>
+            
+            <div class="input-group">
+                <label for="ticker">Enter Stock Symbol</label>
+                <input type="text" id="ticker" placeholder="e.g., AAPL, TSLA, MSFT" value="AAPL">
+            </div>
+
+            <div class="input-group">
+                <label for="period">Historical Data Period</label>
+                <select id="period">
+                    <option value="1y">1 Year</option>
+                    <option value="2y">2 Years</option>
+                    <option value="5y" selected>5 Years</option>
+                </select>
+            </div>
+
+            <button id="predict-btn" class="btn-primary">🚀 Run Prediction</button>
+
+            <div class="divider"></div>
+
+            <div class="info-box">
+                <h4>Model Info</h4>
+                <p><strong>Model:</strong> Random Forest Regressor</p>
+                <p><strong>Target:</strong> Next-Day Close Price</p>
+                <p><strong>Features:</strong> Price, Volatility, MAs</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1 class="main-title">Stock Intelligence Pro</h1>
+                <p class="sub-title">Next-Generation AI Forecasting & Market Analysis</p>
+            </header>
+
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>Analyzing market data and generating AI predictions...</p>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+
+            <div id="results-container" class="results-container hidden">
+                <!-- Header with Company -->
+                <div class="company-header">
+                    <h2 id="company-name">Company Name</h2>
+                    <span id="company-ticker" class="ticker-badge">TICKER</span>
+                </div>
+
+                <!-- Metrics Row -->
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <div class="metric-title">Current Price (Close)</div>
+                        <div class="metric-value" id="current-price">$0.00</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-title">AI Predicted Price (Tomorrow)</div>
+                        <div class="metric-value" id="predicted-price">$0.00</div>
+                    </div>
+                    <div class="metric-box trend-box" id="trend-box">
+                        <div class="metric-title">Expected Move <span id="trend-icon">📈</span></div>
+                        <div class="metric-value" id="expected-move">+$0.00 (+0.00%)</div>
+                        <div class="trend-text" id="trend-text">BULLISH</div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="card chart-card">
+                    <h3>🕯️ Interactive Price Chart & AI Forecast</h3>
+                    <div id="chart"></div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="bottom-grid">
+                    <div class="card technicals-card">
+                        <h3>📌 Model Technicals</h3>
+                        <ul>
+                            <li><strong>10-Day Moving Average:</strong> <span id="ma10">$0.00</span></li>
+                            <li><strong>50-Day Moving Average:</strong> <span id="ma50">$0.00</span></li>
+                            <li><strong>20-Day EMA:</strong> <span id="ema20">$0.00</span></li>
+                            <li><strong>10-Day Volatility:</strong> <span id="volatility">0.0000</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card engine-card">
+                        <h3>🧠 Intelligence Engine</h3>
+                        <p>Our predictive model uses a Random Forest architecture trained on historical OHLCV data, advanced moving averages, and volatility metrics to project the next trading day's closing price. The prediction incorporates short-term momentum and medium-term trends.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="footer">
+                Powered by Advanced Machine Learning • For educational purposes only
+            </footer>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
