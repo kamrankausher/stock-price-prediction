@@ -1,221 +1,85 @@
-# 📈 AI Stock Price Prediction Dashboard  
-### ML-Powered Financial Forecasting System
+# 📈 Stock Price Prediction Dashboard
 
-A **production-ready Machine Learning web application** that predicts stock prices using historical data, visualizes trends, and provides **actionable market insights** through an interactive **dashboard UI**.
+A Machine Learning web application that predicts stock prices using historical data, visualizes trends, and provides market insights through an interactive dashboard.
 
-This project demonstrates **real-world ML application** — combining **data engineering, feature modeling, prediction, and visualization** into a single deployable system.
-
----
-
-## 🚀 Live Application
-
-👉 https://stock-price-prediction-nlecr7lygk4heaviy6gywj.streamlit.app/
-
----
-
-## 📸 Application Preview
-
-<p align="center">
-  <img src="screenshots/dashboard.png" width="800"/>
-  <br/><br/>
-  <img src="screenshots/metrics.png" width="800"/>
-  
-</p>
+This project demonstrates a real-world ML application by combining data engineering, feature modeling, prediction, and visualization.
 
 ---
 
 ## 🏗️ System Architecture
 
-1️⃣ User enters stock ticker (e.g., AAPL, TSLA)  
-2️⃣ System fetches **historical market data using yfinance**  
-3️⃣ Feature engineering generates:
-   - Moving averages (MA10, MA50)  
-   - Price change trends  
+1. **User input**: Enter a stock ticker (e.g., AAPL, TSLA).
+2. **Data ingestion**: The system fetches historical market data using `yfinance`.
+3. **Feature engineering**: Generates moving averages (MA10, MA50), price change trends, and volatility.
+4. **Machine Learning model**: A trained Random Forest model predicts the next day's price.
+5. **Dashboard**: Results are displayed in an interactive frontend using Plotly.js.
 
-4️⃣ Trained **Machine Learning model predicts next price**  
-5️⃣ Results displayed in a **premium interactive dashboard**
-
----
-
-## ✨ Project Highlights
-
-🔹 End-to-end **Machine Learning pipeline**  
-🔹 Real-time data integration (yfinance API)  
-🔹 Feature engineering using technical indicators  
-🔹 Streamlit UI (dark theme + neon gradient + glassmorphism)  
-🔹 Interactive dashboard with insights  
-🔹 Clean modular architecture  
-🔹 Fully deployable (Streamlit Cloud)  
-
----
-
-## 🧠 Problem Statement
-
-Stock market prediction is complex due to:
-
-- Market volatility  
-- Non-linear patterns  
-- External economic factors  
-
-Traditional systems only visualize data.
-
-This project provides:
-
-👉 **Prediction + Visualization + Insight**
-
-Helping users:
-- Understand trends  
-- Estimate future prices  
-- Make informed decisions  
-
----
-
-## 📊 Features Used
-
-The model uses:
-
-• Open price  
-• High price  
-• Low price  
-• Close price  
-• Volume  
-
----
-
-## 🧠 Feature Engineering
-
-To improve prediction:
-
-• Moving Average (MA10)  
-• Moving Average (MA50)  
-• Price Change (%)  
-
-These features capture **trend and momentum behavior**.
+### Separation of Concerns
+- **Data & Model Layer (`src/`)**: Handles data fetching (`yfinance`), preprocessing, feature engineering, and model inference.
+- **API Layer (`main.py`)**: A FastAPI backend that serves async REST endpoints for the frontend to consume.
+- **Frontend (`frontend/`)**: Pure JavaScript, HTML, and CSS that handles user interaction and real-time visualization with Plotly.js.
 
 ---
 
 ## 🤖 Machine Learning Model
 
-### Model Used:
-- Random Forest Regressor  
-
-### Performance:
-
-- **MAE:** ~6.17  
-- **R² Score:** ~0.89  
-
-👉 Indicates strong predictive performance.
-
----
-
-## 📊 Dashboard Features
-
-✔ Real-time stock data visualization  
-✔ Moving averages overlay (MA10, MA50)  
-✔ Predicted vs actual comparison  
-✔ Trend indicator (UP 📈 / DOWN 📉)  
-✔ Prediction insight (percentage change)  
-✔ Premium animated UI  
+- **Model Used**: Random Forest Regressor
+- **Features Used**: Open, High, Low, Close, Volume, Moving Averages (10 & 50), Volatility.
+- **Target**: Next-Day Close Price
 
 ---
 
 ## 🖥️ Tech Stack
 
-### 💻 Languages & Frameworks
-- Python  
-- Streamlit  
-
-### 📊 Data & ML
-- Pandas  
-- NumPy  
-- Scikit-learn  
-
-### 📡 Data Source
-- yfinance API  
-
-### 📦 Tools
-- Joblib  
+- **Backend**: Python, FastAPI
+- **Data & ML**: pandas, NumPy, scikit-learn, yfinance, joblib
+- **Frontend**: HTML, CSS, JavaScript, Plotly.js
 
 ---
 
 ## ▶️ Run Locally
 
-Clone and run the project:
-
+1. Clone the repository:
 ```bash
-git clone https://github.com/YOUR_USERNAME/stock-price-prediction.git
+git clone https://github.com/kamrankausher/stock-price-prediction.git
 cd stock-price-prediction
+```
 
+2. Create a virtual environment and install dependencies:
+```bash
 python -m venv venv
 venv\Scripts\activate
-
 pip install -r requirements.txt
-
-python main.py
-
-streamlit run app/app.py
 ```
-**The application will be available at:**
 
-Local URL: http://localhost:8501
+3. (Optional) Re-train the model:
+```bash
+python train.py
+```
 
-## ☁️ Deployment
+4. Start the FastAPI server:
+```bash
+uvicorn main.py:app --reload
+```
 
-🚀 Platform: Streamlit Cloud
-
-## 🚀 Deployment Steps
-
-1️⃣ Push project to GitHub
-
-2️⃣ Connect repository on Streamlit Cloud
-
-3️⃣ Set app/app.py as entry file
-
-4️⃣ Ensure requirements.txt is correct
-
-5️⃣ Deploy
-
-## 🎯 Use Cases
-
-✔ Financial data analysis
-
-✔ Stock trend prediction
-
-✔ Machine Learning portfolio
-
-✔ Interview-ready project
-
-✔ Real-time dashboards
-
-## 🔮 Future Enhancements
-
-• Candlestick chart (TradingView style)
-
-• Multi-stock comparison
-
-• LSTM / Deep Learning model
-
-• Real-time streaming data
-
-• Buy/Sell signal system
-
-• Portfolio analytics dashboard
-
-## 👤 Author
-
-Kamran Kausher
-
-🎓 Final-year B.Tech Computer Science Student
-
-💡 Data Science | Machine Learning | AI Engineering
-
-## 🌐 **Connect with me:**  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=plastic&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kamran-kausher-7585b0370)  
-[![GitHub](https://img.shields.io/badge/GitHub-%23121011.svg?style=plastic&logo=github&logoColor=white)](https://github.com/kamrankausher)  
-[![Email](https://img.shields.io/badge/Email-D14836?style=plastic&logo=gmail&logoColor=white)](mailto:kamrankausher@gmail.com)
-
+5. Open your browser and go to:
+👉 **http://127.0.0.1:8000**
 
 ---
 
+## ☁️ Deployment Note
 
-⭐ This project focuses on practical AI engineering, explainability, clean architecture, and real-world business usability — not just model accuracy.
+The previous deployment link was broken because Streamlit Cloud cannot host a FastAPI backend.
+To deploy this full-stack application (FastAPI + JS), please use a platform like **Render** or **Railway**:
+1. Connect your GitHub repository to Render as a "Web Service".
+2. Set the build command to: `pip install -r requirements.txt`
+3. Set the start command to: `uvicorn main.py:app --host 0.0.0.0 --port $PORT`
+
+---
+
+## 👤 Author
+
+**Kamran Kausher**
+
+🎓 Final-year B.Tech Computer Science Student  
+💡 Data Science | Machine Learning | Software Engineering

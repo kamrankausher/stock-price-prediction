@@ -50,38 +50,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateUI(data) {
-        // Update Headers
-        document.getElementById('company-name').textContent = data.companyName;
-        document.getElementById('company-ticker').textContent = data.ticker;
+        document.getElementById('company-name').textContent = `${data.companyName} (${data.ticker})`;
         
-        // Update Metrics
         document.getElementById('current-price').textContent = `$${data.currentPrice.toFixed(2)}`;
         document.getElementById('predicted-price').textContent = `$${data.predictedPrice.toFixed(2)}`;
         
-        // Trend Data
         const expectedMoveEl = document.getElementById('expected-move');
-        const trendTextEl = document.getElementById('trend-text');
-        const trendIconEl = document.getElementById('trend-icon');
-        const trendBoxEl = document.getElementById('trend-box');
         
         const isUp = data.change > 0;
         const sign = isUp ? '+' : '';
-        const trendClass = isUp ? 'up' : 'down';
+        const trendClass = isUp ? 'positive' : 'negative';
         
         expectedMoveEl.textContent = `${sign}$${data.change.toFixed(2)} (${sign}${data.changePercent.toFixed(2)}%)`;
-        expectedMoveEl.className = `metric-value ${trendClass}`;
+        expectedMoveEl.className = trendClass;
         
-        trendTextEl.textContent = isUp ? 'BULLISH' : 'BEARISH';
-        trendTextEl.style.color = isUp ? 'var(--up-color)' : 'var(--down-color)';
-        trendIconEl.textContent = isUp ? '📈' : '📉';
-        
-        // Update Technicals
         document.getElementById('ma10').textContent = `$${data.technicalIndicators.MA10.toFixed(2)}`;
         document.getElementById('ma50').textContent = `$${data.technicalIndicators.MA50.toFixed(2)}`;
         document.getElementById('ema20').textContent = `$${data.technicalIndicators.EMA20.toFixed(2)}`;
         document.getElementById('volatility').textContent = data.technicalIndicators.Volatility.toFixed(4);
         
-        // Render Chart
         renderChart(data);
     }
 
@@ -92,8 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const high = chartData.map(d => d.High);
         const low = chartData.map(d => d.Low);
         const close = chartData.map(d => d.Close);
-        const ma10 = chartData.map(d => d.MA10);
-        const ma50 = chartData.map(d => d.MA50);
 
         const candlestickTrace = {
             x: dates,
@@ -105,71 +90,36 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Price'
         };
 
-        const ma10Trace = {
-            x: dates,
-            y: ma10,
-            type: 'scatter',
-            mode: 'lines',
-            line: { color: '#00dbde', width: 2 },
-            name: 'MA 10'
-        };
-
-        const ma50Trace = {
-            x: dates,
-            y: ma50,
-            type: 'scatter',
-            mode: 'lines',
-            line: { color: '#fc00ff', width: 2 },
-            name: 'MA 50'
-        };
-
         // Add Prediction Point
         const lastDate = new Date(dates[dates.length - 1]);
         let nextDate = new Date(lastDate);
         nextDate.setDate(nextDate.getDate() + 1);
         
-        // Skip weekend heuristically
-        if (nextDate.getDay() === 6) nextDate.setDate(nextDate.getDate() + 2); // Saturday -> Monday
-        if (nextDate.getDay() === 0) nextDate.setDate(nextDate.getDate() + 1); // Sunday -> Monday
+        if (nextDate.getDay() === 6) nextDate.setDate(nextDate.getDate() + 2);
+        if (nextDate.getDay() === 0) nextDate.setDate(nextDate.getDate() + 1);
         
         const nextDateStr = nextDate.toISOString().split('T')[0];
         
         const isUp = data.change > 0;
-        const predColor = isUp ? '#00ffcc' : '#ff4b5c';
+        const predColor = isUp ? 'green' : 'red';
 
         const predictionTrace = {
             x: [dates[dates.length - 1], nextDateStr],
             y: [data.currentPrice, data.predictedPrice],
             type: 'scatter',
             mode: 'lines+markers',
-            line: { color: predColor, width: 3, dash: 'dash' },
-            marker: { size: 10, color: predColor },
-            name: 'AI Forecast'
+            line: { color: predColor, width: 2, dash: 'dash' },
+            marker: { size: 8, color: predColor },
+            name: 'Prediction'
         };
 
         const layout = {
-            paper_bgcolor: 'rgba(0,0,0,0)',
-            plot_bgcolor: 'rgba(0,0,0,0)',
-            font: { color: '#e0e0e0', family: 'Inter' },
             margin: { l: 40, r: 20, t: 20, b: 40 },
             xaxis: {
                 rangeslider: { visible: false },
-                gridcolor: 'rgba(255,255,255,0.05)',
-                type: 'date'
-            },
-            yaxis: {
-                gridcolor: 'rgba(255,255,255,0.05)',
-                tickprefix: '$'
-            },
-            legend: {
-                orientation: "h",
-                yanchor: "bottom",
-                y: 1.02,
-                xanchor: "right",
-                x: 1
             }
         };
 
-        Plotly.newPlot('chart', [candlestickTrace, ma10Trace, ma50Trace, predictionTrace], layout, {responsive: true});
+        Plotly.newPlot('chart', [candlestickTrace, predictionTrace], layout, {responsive: true});
     }
 });
